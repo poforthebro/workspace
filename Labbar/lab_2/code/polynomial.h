@@ -18,9 +18,11 @@ class Polynomial : public Expression {
     explicit Polynomial(const std::vector<double>& coefficients);   // Vector constructor
     explicit Polynomial(const double& constant); // Constructor from a real constant to a polynomial
     Polynomial(const Polynomial&); // Copy Constructor
+
     Polynomial& operator=(const Polynomial& rhs);
     Polynomial& operator+=(const Polynomial& rhs);
     Polynomial& operator+(const Polynomial& rhs); // Should work for val + pol or pol + pol
+    
     double operator[](int i);
     std::string to_string(); // Different formating with two decimal places include zeros
     

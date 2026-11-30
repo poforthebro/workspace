@@ -6,6 +6,47 @@
 #include "polynomial.h"
 
 // ADD implementation of the member functions for class Polynomial
+explicit Polynomial(const std::vector<double>& coefficients){
+    ;
+}
+explicit Polynomial(const double& constant){
+
+}
+Polynomial(const Polynomial&){
+
+}
+
+
+Polynomial& operator=(const Polynomial& rhs){
+    Polynomial P;
+    return &P;
+}
+
+Polynomial& operator+=(const Polynomial& rhs){
+    Polynomial P;
+    return &P;
+}
+
+Polynomial& operator+(const Polynomial& rhs){
+    Polynomial P;
+    return &P;
+}
+
+double Polynomial::operator[](int i){
+    double value = 0;
+    return value;
+}
+
+std::string Polynomial::to_string(){
+    std::string val = "\n";
+    return val;
+}
+
+
+
+
+
+
 
 /*
 // Feel free to adapt this snippet to produce a textual representation of a Polynomial

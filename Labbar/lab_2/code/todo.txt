@@ -6,7 +6,7 @@ definition with a dummy body to expression.cpp. [ Y ]
 3. Write the interface of class Polynomial (polynomial.h).[ Y ]
 
 4. For each Polynomial member function to be implemented in this class, add a
-definition with a dummy body to polynomial.cpp. [ ]
+definition with a dummy body to polynomial.cpp. [ Y ]
 
 5. Write the interface of class Logarithm (logarithm.h). [ ]
 
