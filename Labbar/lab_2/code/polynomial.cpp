@@ -10,9 +10,10 @@
 
 
 // ADD implementation of the member functions for class Polynomial
-Polynomial::Polynomial(const std::vector<double>& coefficients){
-    ;
-}
+Polynomial::Polynomial(const std::vector<double>& coefficients_vector)
+: Expression(), coefficients(coefficients_vector)
+{   } // Done
+
 
 Polynomial::Polynomial(const double& constant)
 : coefficients({constant})
