@@ -34,6 +34,21 @@ void Logarithm::set_base(unsigned int b_prime){
 }
 
 // Different formating with two decimal places, same as polynomial
-std::string Logarithm::to_string(){
+std::string Logarithm::to_string() const{
 
 } 
+
+
+Expression* Logarithm::clone() const{
+
+}
+
+
+
+// Value when x equals d
+double Logarithm::evaluate(double x) const{
+
+} 
+bool Logarithm::is_root(double x) const{
+
+}

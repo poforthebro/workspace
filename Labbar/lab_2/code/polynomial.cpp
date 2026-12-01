@@ -47,11 +47,20 @@ const double& Polynomial::operator[](int i) const{
 std::string Polynomial::to_string() const{
     
 }
+// Value when x equals d
+double Polynomial::evaluate(double x) const{
+
+} 
+
+bool Polynomial::is_root(double x) const{
+
+}
 
 
 
+    Expression* Polynomial::clone() const {
 
-
+    }
 
 
 /*

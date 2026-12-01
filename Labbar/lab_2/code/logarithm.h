@@ -28,7 +28,11 @@ Logarithm& operator=(const Logarithm& rhs);
 void set_base(unsigned int b_prime);
 
 // From Expression.h
-std::string to_string(); // Different formating with two decimal places, same as polynomial
+std::string to_string() const; // Different formating with two decimal places, same as polynomial
+double evaluate(double x) const; // Value when x equals d
+bool is_root(double x) const;
+
+Expression* clone() const override;
 
 
 private:
