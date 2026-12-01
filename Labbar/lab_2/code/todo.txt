@@ -13,7 +13,7 @@ definition with a dummy body to polynomial.cpp. [ Y ]
 6. For each Logarithm member function to be implemented in this class, add a definition
 with a dummy body to logarithm.cpp [ Y ]
 
-7. Compile, link, and execute. Tests in the main should fail. [ ]
+7. Compile, link, and execute. Tests in the main should fail. [ Y ]
 
 8. Implement the functions in point 2. [ ]
 
