@@ -16,16 +16,17 @@ Polynomial::Polynomial(const std::vector<double>& coefficients_vector)
 
 
 Polynomial::Polynomial(const double& constant)
-: coefficients({constant})
-{ }
+: Expression(), coefficients({constant})
+{   }
 
-Polynomial::Polynomial(const Polynomial&){
-
-}
+Polynomial::Polynomial(const Polynomial& other)
+: Expression(), coefficients({other.coefficients})
+{   }
 
 
 Polynomial& Polynomial::operator=(const Polynomial& rhs){
-
+    Polynomial newPoly(rhs.coefficients);
+    return *this;
 }
 
 Polynomial& Polynomial::operator+=(const Polynomial& rhs){
