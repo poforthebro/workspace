@@ -11,4 +11,9 @@
 
 class Logarithm : public Expression {
     // ADD CODE
+
+
+
+
+    
 };

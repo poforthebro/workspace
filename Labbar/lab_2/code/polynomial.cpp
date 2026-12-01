@@ -4,32 +4,35 @@
  **********************************************************/
 
 #include "polynomial.h"
+// Might not be needed?
+#include <vector>
+#include <string>
+
 
 // ADD implementation of the member functions for class Polynomial
-explicit Polynomial(const std::vector<double>& coefficients){
+Polynomial::Polynomial(const std::vector<double>& coefficients){
     ;
 }
-explicit Polynomial(const double& constant){
+Polynomial::Polynomial(const double& constant){
 
 }
-Polynomial(const Polynomial&){
+Polynomial::Polynomial(const Polynomial&){
 
 }
 
 
-Polynomial& operator=(const Polynomial& rhs){
-    Polynomial P;
-    return &P;
+Polynomial& Polynomial::operator=(const Polynomial& rhs){
+
+    return *this;
 }
 
-Polynomial& operator+=(const Polynomial& rhs){
-    Polynomial P;
-    return &P;
+Polynomial& Polynomial::operator+=(const Polynomial& rhs){
+    
+    return *this;
 }
 
-Polynomial& operator+(const Polynomial& rhs){
-    Polynomial P;
-    return &P;
+Polynomial& Polynomial::operator+(const Polynomial& rhs){
+    return *this;
 }
 
 double Polynomial::operator[](int i){
