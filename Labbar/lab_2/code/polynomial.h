@@ -24,14 +24,16 @@ class Polynomial : public Expression {
     Polynomial& operator+=(const Polynomial& rhs);
     friend Polynomial& operator+(Polynomial lhs, const Polynomial& rhs); // Should work for val + pol or pol + pol
     
-    Expression* clone() const override;
 
     double& operator[](int i);
     const double& operator[](int i) const; // To allow const objects to use the [] opereator
+
     
-    std::string to_string() const; // Different formating with two decimal places include zeros
-    double evaluate(double x) const; // Value when x equals d
-    bool is_root(double x) const;
+    // From expression.h
+    std::string to_string() const override; // Different formating with two decimal places include zeros
+    double evaluate(double x) const override; // Value when x equals d
+    bool is_root(double x) const override;
+    Expression* clone() const override;
 
     private:
     std::vector<double> coefficients;

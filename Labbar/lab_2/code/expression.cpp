@@ -20,6 +20,7 @@ std::size_t Expression::get_count_expressions() {
 
 /* ************************* */
 std::ostream& operator<<(std::ostream& os, const Expression& expr){
-
+    std::string output = expr.to_string();
+    os << output;
     return os;
 }
