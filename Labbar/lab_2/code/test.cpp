@@ -245,7 +245,7 @@ int main() {
         std::vector<double> v1{4.40, 8.80, 4.00, 5.00};
         Polynomial p1{v1};  // create a polynomial of degree 3
 
-        p1 += 2.0;
+        p1 += 2.0; // We need ot be able to do implicit conversions
 
         // Test
         assert(p1.to_string() == std::string{"6.40 + 8.80 * X^1 + 4.00 * X^2 + 5.00 * X^3"});

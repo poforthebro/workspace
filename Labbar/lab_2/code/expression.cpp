@@ -22,31 +22,31 @@ std::size_t Expression::get_count_expressions() {
 
 
 
-std::string to_string() {
+std::string Expression::to_string() const {
     std::string outString;
 
     return outString; // Change to appropriate
 }
 
 
-double evaluate(double x) {
+double Expression::evaluate(double x) const{
     double y = 0;
 
     return y;
 }
 
-bool is_root(double x); {
+bool Expression::is_root(double x) const{
 
     return false; // Update
 }
 
-std::ostream& operator<<(std::ostream& os, const Expression& E) {
+std::ostream& operator<<(std::ostream& os, const Expression& expr){
 
     return os;
 }
 
-Expression* clone() {
-    Expression* theClone = Expression();
+Expression* Expression::clone() const{
+    Expression* theClone = new Expression();
 
-
+    return theClone;
 }

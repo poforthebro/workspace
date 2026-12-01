@@ -13,9 +13,11 @@
 Polynomial::Polynomial(const std::vector<double>& coefficients){
     ;
 }
-Polynomial::Polynomial(const double& constant){
 
-}
+Polynomial::Polynomial(const double& constant)
+: coefficients({constant})
+{ }
+
 Polynomial::Polynomial(const Polynomial&){
 
 }
@@ -23,26 +25,27 @@ Polynomial::Polynomial(const Polynomial&){
 
 Polynomial& Polynomial::operator=(const Polynomial& rhs){
 
-    return *this;
 }
 
 Polynomial& Polynomial::operator+=(const Polynomial& rhs){
     
-    return *this;
 }
 
-Polynomial& Polynomial::operator+(const Polynomial& rhs){
-    return *this;
+Polynomial& operator+(Polynomial lhs, const Polynomial& rhs){
+    
 }
 
-double Polynomial::operator[](int i){
-    double value = 0;
-    return value;
+double& Polynomial::operator[](int i){
+    
 }
+// To allow const objects to use the [] opereator
+const double& Polynomial::operator[](int i) const{
 
-std::string Polynomial::to_string(){
-    std::string val = "\n";
-    return val;
+} 
+    
+
+std::string Polynomial::to_string() const{
+    
 }
 
 

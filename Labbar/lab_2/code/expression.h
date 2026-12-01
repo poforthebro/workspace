@@ -16,11 +16,11 @@ public:
     virtual ~Expression() { --count_expressions; }
 
     // ADD OTHER MEMBER FUNCTIONS
-    std::string to_string();
-    double evaluate(double x);
-    bool is_root(double x);
-    std::ostream& operator<<(std::ostream& os);
-    Expression* clone();
+    std::string to_string() const;
+    double evaluate(double x) const;
+    bool is_root(double x) const;
+    friend std::ostream& operator<<(std::ostream& os, const Expression& expr);
+    Expression* clone() const;
 
     /*
      *  Return number of existing instances of class Expression

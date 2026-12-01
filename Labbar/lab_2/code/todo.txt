@@ -8,10 +8,10 @@ definition with a dummy body to expression.cpp. [ Y ]
 4. For each Polynomial member function to be implemented in this class, add a
 definition with a dummy body to polynomial.cpp. [ Y ]
 
-5. Write the interface of class Logarithm (logarithm.h). [ ]
+5. Write the interface of class Logarithm (logarithm.h). [ Y ]
 
 6. For each Logarithm member function to be implemented in this class, add a definition
-with a dummy body to logarithm.cpp [ ]
+with a dummy body to logarithm.cpp [ Y ]
 
 7. Compile, link, and execute. Tests in the main should fail. [ ]
 
