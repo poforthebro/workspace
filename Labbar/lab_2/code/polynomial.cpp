@@ -40,14 +40,14 @@ Polynomial& Polynomial::operator=(const Polynomial& rhs){
 Polynomial& Polynomial::operator+=(const Polynomial& rhs){
     unsigned long size_right = std::size(rhs.coefficients);
     unsigned long size_left = std::size(coefficients);
-    unsigned long difference = size_right - size_left; // Negative if left is bigger
+    unsigned long difference = size_right - size_left; // Positive if right is bigger
 
     // Loop through all values in the vector that are within the size of both vectors
     for(unsigned long i = 0; i < size_left && i < size_right; i++) {
         coefficients[i] = coefficients[i] + rhs.coefficients[i];
     }
 
-    // If the left is bigger we add the last values to the left using pushback
+    // If the right is bigger we add the last values to the left using pushback
     if(difference > 0) {
         for(unsigned long j = size_left; j < size_right; j++) {
             coefficients.push_back(rhs.coefficients[j]);
@@ -57,14 +57,17 @@ Polynomial& Polynomial::operator+=(const Polynomial& rhs){
     return *this;
 }
 
+
+// Since  lhs is passed by value it is a new copy that we can use. Using lhs += rhs we get the desired value and return the lhs
 Polynomial operator+(Polynomial lhs, const Polynomial& rhs){
     lhs += rhs;
     return lhs;
 }
 
 double& Polynomial::operator[](int i){
-    
+    return coefficients[i]; // Fixes double& reference automatically
 }
+
 // To allow const objects to use the [] opereator
 const double& Polynomial::operator[](int i) const{
 
