@@ -22,7 +22,7 @@ class Polynomial : public Expression {
 
     Polynomial& operator=(const Polynomial& rhs);
     Polynomial& operator+=(const Polynomial& rhs);
-    friend Polynomial& operator+(Polynomial lhs, const Polynomial& rhs); // Should work for val + pol or pol + pol
+    friend Polynomial operator+(Polynomial lhs, const Polynomial& rhs); // Should work for val + pol or pol + pol
     
 
     double& operator[](int i);
