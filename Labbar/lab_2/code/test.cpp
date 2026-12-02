@@ -121,7 +121,8 @@ int main() {
 
         Polynomial p3{6.6};
 
-        p3 = p2 = p1;
+        p3 = p2 = p1; 
+        
         // Test
         assert(Expression::get_count_expressions() == 3);
         assert(p2.to_string() == std::string{"2.20 + 4.40 * X^1 - 2.00 * X^2 + 5.00 * X^3"});

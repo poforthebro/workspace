@@ -25,8 +25,11 @@ Polynomial::Polynomial(const Polynomial& other)
 
 
 Polynomial& Polynomial::operator=(const Polynomial& rhs){
-    Polynomial newPoly(rhs.coefficients);
-    return *this;
+    // Just check it isnt self assignment
+    if(this != &rhs) {
+        this->coefficients = rhs.coefficients;
+    }
+   return *this;
 }
 
 // We need to:
@@ -70,12 +73,29 @@ double& Polynomial::operator[](int i){
 
 // To allow const objects to use the [] opereator
 const double& Polynomial::operator[](int i) const{
-
+    return coefficients[i]; // Fixes double& reference automatically
 } 
     
 
 std::string Polynomial::to_string() const{
-    
+    // Check that not empty
+    if(coefficients.empty()) {
+        return "Empty \n";
+    }
+
+    unsigned long order = std::size(coefficients);
+    std::string newString = std::format("{:.2f}", coefficients[0]);
+
+    for(unsigned long i = 1; i < order; i++) {
+        if(coefficients[i] >= 0) {
+            newString += std::format(" + {:.2f} * X^{}", coefficients[i], i);
+        } else {
+            newString += std::format(" - {:.2f} * X^{}", std::abs(coefficients[i]), i);
+        }
+        
+    }
+
+    return newString;
 }
 // Value when x equals d
 double Polynomial::evaluate(double x) const{
@@ -88,9 +108,9 @@ bool Polynomial::is_root(double x) const{
 
 
 
-    Expression* Polynomial::clone() const {
+Expression* Polynomial::clone() const {
 
-    }
+}
 
 
 /*
