@@ -29,8 +29,8 @@ void set_base(unsigned int b_prime);
 
 // From Expression.h
 std::string to_string() const override; // Different formating with two decimal places, same as polynomial
-double evaluate(double x) const override; // Value when x equals d
-bool is_root(double x) const override;
+double evaluate(double d) const override; // Value when x equals d
+bool is_root(double d) const override;
 
 Expression* clone() const override;
 

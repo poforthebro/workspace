@@ -10,20 +10,23 @@
 
 
 // ADD implementation of the member functions for class Polynomial
+
+// Constructor from 
 Polynomial::Polynomial(const std::vector<double>& coefficients_vector)
 : Expression(), coefficients(coefficients_vector)
-{   } // Done
+{   } 
 
-
+// Constructor from constant
 Polynomial::Polynomial(const double& constant)
 : Expression(), coefficients({constant})
 {   }
 
+// Copy constructor
 Polynomial::Polynomial(const Polynomial& other)
 : Expression(), coefficients({other.coefficients})
 {   }
 
-
+// Assignment operator
 Polynomial& Polynomial::operator=(const Polynomial& rhs){
     // Just check it isnt self assignment
     if(this != &rhs) {
@@ -32,14 +35,8 @@ Polynomial& Polynomial::operator=(const Polynomial& rhs){
    return *this;
 }
 
-// We need to:
-// Check which vector is bigger. 
-// Loop and add to the end of the longest vector
-// We can loop the common size and then check maybe?
-// Something like:
 
-// Loop through rhs
-// If lhs ssize bigger than rhs 
+// Addition equals operator
 Polynomial& Polynomial::operator+=(const Polynomial& rhs){
     unsigned long size_right = std::size(rhs.coefficients);
     unsigned long size_left = std::size(coefficients);
@@ -98,18 +95,33 @@ std::string Polynomial::to_string() const{
     return newString;
 }
 // Value when x equals d
-double Polynomial::evaluate(double x) const{
+    // 2 + 3*d^2 + 4*d^3
+double Polynomial::evaluate(double d) const{
+    unsigned long order = std::size(coefficients);
+    double sum = 0;
 
+    // For every coefficient add it times d^i to sum
+    for(unsigned long i = 0; i < order; i++) {
+        sum += coefficients[i] * std::pow(d, i);
+    }
+
+    return sum;
 } 
 
-bool Polynomial::is_root(double x) const{
-
+// d is a root if evaluate(d) = 0;
+bool Polynomial::is_root(double d) const{
+    double epsilon = 1e-6;
+    if(evaluate(d) < epsilon) {
+        return true;
+    }
+    return false;
 }
 
 
 
+// We create a new 
 Expression* Polynomial::clone() const {
-
+    return new Polynomial{*this};
 }
 
 
