@@ -14,6 +14,7 @@ class Polynomial : public Expression {
     // ADD CODE
     public:
     // Destructor? Should use compiler made one since no heap memory
+    ~Polynomial() = default;
 
     /*   Constructors   */
     explicit Polynomial(const std::vector<double>& coefficients);   // Vector constructor
@@ -25,8 +26,8 @@ class Polynomial : public Expression {
     friend Polynomial operator+(Polynomial lhs, const Polynomial& rhs); // Should work for val + pol or pol + pol
     
 
-    double& operator[](int i);
-    const double& operator[](int i) const; // To allow const objects to use the [] opereator
+    double& operator[](unsigned long i);
+    const double& operator[](unsigned long) const; // To allow const objects to use the [] opereator
 
     
     // From expression.h

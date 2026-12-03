@@ -64,12 +64,12 @@ Polynomial operator+(Polynomial lhs, const Polynomial& rhs){
     return lhs;
 }
 
-double& Polynomial::operator[](int i){
+double& Polynomial::operator[](unsigned long i){
     return coefficients[i]; // Fixes double& reference automatically
 }
 
 // To allow const objects to use the [] opereator
-const double& Polynomial::operator[](int i) const{
+const double& Polynomial::operator[](unsigned long i) const{
     return coefficients[i]; // Fixes double& reference automatically
 } 
     

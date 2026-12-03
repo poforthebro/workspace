@@ -17,23 +17,18 @@ public:
 
     // ADD OTHER MEMBER FUNCTIONS
     /*********************************************************/
-    
-    virtual std::string to_string() const = 0;
+    virtual std::string to_string() const = 0; // Makes an expression an abstract class
     virtual double evaluate(double d) const = 0; // Value when x equals d
     virtual Expression* clone() const = 0;
 
-
+    Expression& operator=(const Expression& rhs) = delete; // Make sure that assignment between expressions are not possible since expression is a pure abstract class.
+   
     bool is_root(double d) const; // The same for all derived classes
 
     friend std::ostream& operator<<(std::ostream& os, const Expression& expr);
 
 
     /*********************************************************/
-
-
-
-
-
 
     /*
      *  Return number of existing instances of class Expression
