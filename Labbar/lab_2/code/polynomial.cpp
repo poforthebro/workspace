@@ -119,7 +119,7 @@ bool Polynomial::is_root(double d) const{
 
 
 
-// We create a new 
+// We create a new Polynomial using the copy constructor. Return ptr to new polynomial
 Expression* Polynomial::clone() const {
     return new Polynomial{*this};
 }
