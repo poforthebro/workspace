@@ -39,3 +39,5 @@ x86/
 # OS junk
 .DS_Store
 Thumbs.db
+.DS_Store
+Labbar/.DS_Store
