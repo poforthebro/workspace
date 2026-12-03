@@ -108,16 +108,6 @@ double Polynomial::evaluate(double d) const{
     return sum;
 } 
 
-// d is a root if evaluate(d) = 0;
-bool Polynomial::is_root(double d) const{
-    double epsilon = 1e-6;
-    if(evaluate(d) < epsilon) {
-        return true;
-    }
-    return false;
-}
-
-
 
 // We create a new Polynomial using the copy constructor. Return ptr to new polynomial
 Expression* Polynomial::clone() const {

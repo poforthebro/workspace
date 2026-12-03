@@ -49,6 +49,3 @@ Expression* Logarithm::clone() const{
 double Logarithm::evaluate(double d) const{
 
 } 
-bool Logarithm::is_root(double d) const{
-
-}

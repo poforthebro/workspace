@@ -24,3 +24,12 @@ std::ostream& operator<<(std::ostream& os, const Expression& expr){
     os << output;
     return os;
 }
+
+// This function is the same for all derived classes since it utilizes the overloaded function evaluate
+bool Expression::is_root(double d) const {
+    double Epsilon = 1.0e-6;
+    if(std::abs(evaluate(d)) < Epsilon) {
+        return true;
+    }
+    return false;
+}

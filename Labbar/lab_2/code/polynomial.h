@@ -32,7 +32,6 @@ class Polynomial : public Expression {
     // From expression.h
     std::string to_string() const override; // Different formating with two decimal places include zeros
     double evaluate(double d) const override; // Value when x equals d
-    bool is_root(double x) const override;
     Expression* clone() const override;
 
     private:

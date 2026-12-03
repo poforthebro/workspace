@@ -20,9 +20,10 @@ public:
     
     virtual std::string to_string() const = 0;
     virtual double evaluate(double d) const = 0; // Value when x equals d
-
-    virtual bool is_root(double d) const = 0;
     virtual Expression* clone() const = 0;
+
+
+    bool is_root(double d) const; // The same for all derived classes
 
     friend std::ostream& operator<<(std::ostream& os, const Expression& expr);
 
