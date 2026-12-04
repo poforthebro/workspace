@@ -18,7 +18,7 @@ Logarithm(const Expression& e, const double C1, const double C2, const unsigned 
 Logarithm(const Logarithm& other); // Copy Constructor
 
 // Destructor since we use dynamic memory with E
-// ~Logarithm();
+~Logarithm();
 
 
 // Assignment operator
@@ -39,6 +39,6 @@ private:
 double c1;
 double c2;
 unsigned int b;
-const Expression& E;
+const Expression* E;
 
 };
