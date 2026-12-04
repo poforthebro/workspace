@@ -14,11 +14,11 @@ class Logarithm : public Expression {
 public:
 // Constructors
 Logarithm();
-Logarithm(const Expression& E, const double C1, const double C2, const unsigned int B);
-Logarithm(const Logarithm&); // Copy Constructor
+Logarithm(const Expression& e, const double C1, const double C2, const unsigned int B);
+Logarithm(const Logarithm& other); // Copy Constructor
 
 // Destructor since we use dynamic memory with E
-~Logarithm();
+// ~Logarithm();
 
 
 // Assignment operator
@@ -39,6 +39,6 @@ private:
 double c1;
 double c2;
 unsigned int b;
-Expression* E;
+const Expression& E;
 
 };

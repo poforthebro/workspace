@@ -25,3 +25,4 @@ with a dummy body to logarithm.cpp [ Y ]
 
 12. Compile, link, and execute. All tests for class Polynomial and class Logarithm
 should pass. [ ]
+
