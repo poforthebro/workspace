@@ -21,7 +21,7 @@ public:
     virtual double evaluate(double d) const = 0; // Value when x equals d
     virtual Expression* clone() const = 0;
 
-    Expression& operator=(const Expression& rhs) = delete; // Make sure that assignment between expressions are not possible since expression is a pure abstract class.
+    Expression& operator=(const Expression& rhs) = default; // Make sure that assignment between expressions are not possible since expression is a pure abstract class.
    
     bool is_root(double d) const; // The same for all derived classes
 

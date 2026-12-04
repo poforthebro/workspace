@@ -22,7 +22,7 @@ Logarithm(const Logarithm& other); // Copy Constructor
 
 
 // Assignment operator
-Logarithm& operator=(const Logarithm& rhs);
+Logarithm& operator=(const Logarithm rhs);
 
 // CHange base of logarithm
 void set_base(unsigned int b_prime);

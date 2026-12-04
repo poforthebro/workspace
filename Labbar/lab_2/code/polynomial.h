@@ -38,6 +38,8 @@ class Polynomial : public Expression {
     private:
     std::vector<double> coefficients;
 
+
+
 };
 
 /*

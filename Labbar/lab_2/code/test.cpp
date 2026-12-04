@@ -400,6 +400,7 @@ int main() {
         assert(Expression::get_count_expressions() == 5);
 
         l0 = *ptr_l1;
+        std::cout << Expression::get_count_expressions();
         assert(Expression::get_count_expressions() == 5);
 
         delete ptr_l1;  // should not affect l0

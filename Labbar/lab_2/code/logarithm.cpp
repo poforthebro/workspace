@@ -24,17 +24,14 @@ Logarithm::Logarithm(const Logarithm& other)
 
 // Destructor since we use dynamic memory with E
  Logarithm::~Logarithm(){ 
-    delete E;
+     delete E;
  }
 
 // Assignment operator
-Logarithm& Logarithm::operator=(const Logarithm& rhs) { 
-    this->c1 = rhs.c1;
-    this->c2 = rhs.c2;
-    this->b = rhs.b;
-    this->E = rhs.E->clone();
-    
-	return *this; 
+Logarithm& Logarithm::operator=(Logarithm rhs) { 
+    // Expression::operator=(rhs);
+    Logarithm* ptr = new Logarithm(rhs);
+    return *ptr;
 }
 
 // CHange base of logarithm
@@ -44,16 +41,36 @@ void Logarithm::set_base(unsigned int b_prime){
 
 // Different formating with two decimal places, same as polynomial
 std::string Logarithm::to_string() const { 
-	return "\n"; 
+
+    std::string logstring = std::format("{:.2f}",c1);
+    if (c2 < 0) {
+        logstring += std::format(" - {:.2f}", std::abs(c2));
+    }
+    else
+    {
+        logstring += std::format(" + {:.2f}", c2);
+    }
+    logstring += std::format(" * Log_{}( ", b);
+    logstring += E->to_string();
+    logstring += " )";
+
+    return logstring;
 } 
 
 
 Expression* Logarithm::clone() const{ 
-	Logarithm* ptr = new Logarithm();
+	Logarithm* ptr = new Logarithm(*this);
 	return ptr; 
 }
 
 
 
 // Value when x equals d
-double Logarithm::evaluate(double d) const{ return 0.0; } 
+double Logarithm::evaluate(double d) const{
+    double defnotsum = 0;
+    defnotsum = c1;
+    double logforbase = std::log(E->evaluate(d)) / std::log(b);
+    defnotsum += c2 * logforbase;
+    return defnotsum;
+
+} 
