@@ -1,11 +1,24 @@
-Show concrete examples in your code where dynamic binding occurs.
+. Show concrete examples in your code where dynamic binding occurs.
+
+All functions that are virtual
+
+
+
 • Investigate the reason(s) for having the member function clone. If the idea is to make
 copies of objects that are instances of class Expression then aren’t the copy
 constructors in each of the derived classes of Expression enough?
 
+Because we can't overload constructors, the clone function can be overloaded. 
+It then calls the copy constructor.
+
+
 
 • Motivate why is desirable that the two pieces of code in “Requirements” do not
 compile?
+
+1. To make sure that const objects remain unchanged 
+2. To make sure that we can't assign one object of a class to a completely different class, since this might lead to unexpected behaviour 
+
 
 
 • How does your solution prevent the compilation of the pieces of code mentioned
@@ -14,7 +27,17 @@ above?
 [Hint (test phase 16): check whether class Expression has a public assignment
 operator.]
 
-Q
+1. We have a operator[] function that is const which allows this to work
+2. We make sure that the Expression assignment operator is protected, not public
+
+
 
 • Explain the concept of object slicing and give an example. How does your code
 prevent object slicing? [Hint: review lecture 10]
+
+
+Object slicing: That only parts of an object is remained after copy or assignment between different derived classes. The base class data might be preserved but the data of the derived class will be deleted or left open
+
+Prevention:
+- copy constructor is protected
+- Assignment operator is protected
