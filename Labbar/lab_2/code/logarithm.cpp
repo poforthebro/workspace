@@ -29,9 +29,18 @@ Logarithm::Logarithm(const Logarithm& other)
 
 // Assignment operator
 Logarithm& Logarithm::operator=(Logarithm rhs) { 
-    // Expression::operator=(rhs);
+    /*
+    Expression::operator=(rhs);
     Logarithm* ptr = new Logarithm(rhs);
     return *ptr;
+    */
+    // what did we do wrong here, the modification of this never happens, we need to modify the
+    // current object with the copy and swap idiom, swap all the attributes with the rhs object , just like lab 1
+    std::swap(c1, rhs.c1);
+    std::swap(c2, rhs.c2);
+    std::swap(b, rhs.b);
+    std::swap(E, rhs.E);
+    return *this;
 }
 
 // CHange base of logarithm

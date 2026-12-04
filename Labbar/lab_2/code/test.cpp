@@ -400,7 +400,6 @@ int main() {
         assert(Expression::get_count_expressions() == 5);
 
         l0 = *ptr_l1;
-        std::cout << Expression::get_count_expressions();
         assert(Expression::get_count_expressions() == 5);
 
         delete ptr_l1;  // should not affect l0
@@ -419,7 +418,8 @@ int main() {
      * Expressions: polymorphism                          *
      ******************************************************/
     std::cout << "\nTEST PHASE 15:  Expressions - polymorphism\n";
-
+    // virtual destructors are needed because the destructors of the derived class will be ignored
+    // if the base class isnt a virtual destructor. This takes Logarithm and its inner polynomial and deletes them, without virtual, memory leak happens with polynomial
     {
         std::vector<Expression*> V{new Logarithm{}, new Polynomial{std::vector<double>{-1, 0, 1}}};
         assert(Expression::get_count_expressions() == 3);
@@ -436,10 +436,10 @@ int main() {
      * TEST PHASE 16                                      *
      * Expression: assignment                             *
      ******************************************************/
-    // std::cout << "\nTEST PHASE 16:  Expression::operator=\n";
+    
 
     {
-        /*
+        
         std::vector<double> v1{-1, 0, 1};
         Expression* e1 = new Polynomial{v1};
 
@@ -447,7 +447,7 @@ int main() {
 
         *e1 = *e2; //<-- should not compile!!
         //Assigning a Logarithm to a Polynomial?!!
-        */
+        
     }
 
     std::cout << "\nSuccess!!\n";
