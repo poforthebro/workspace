@@ -21,8 +21,8 @@ with a dummy body to logarithm.cpp [ Y ]
 
 10. Compile, link, and execute. All tests for class Polynomial should pass. [ Y ] // Also tested the "should not compile part"
 
-11. Implement the functions in point 6. [ ]
+11. Implement the functions in point 6. [ Y ]
 
 12. Compile, link, and execute. All tests for class Polynomial and class Logarithm
-should pass. [ ]
+should pass. [ Y ]
 

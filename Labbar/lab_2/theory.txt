@@ -1,6 +1,6 @@
 . Show concrete examples in your code where dynamic binding occurs.
 
-All functions that are virtual
+Everywhere functions that are virtual are called
 
 
 

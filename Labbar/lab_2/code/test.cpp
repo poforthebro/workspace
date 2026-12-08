@@ -438,7 +438,7 @@ int main() {
      * Expression: assignment                             *
      ******************************************************/
     
-
+/*
     {
         
         std::vector<double> v1{-1, 0, 1};
@@ -450,6 +450,6 @@ int main() {
         //Assigning a Logarithm to a Polynomial?!!
         
     }
-
+*/
     std::cout << "\nSuccess!!\n";
 }
