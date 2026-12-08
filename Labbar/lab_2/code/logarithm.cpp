@@ -76,8 +76,7 @@ Expression* Logarithm::clone() const{
 
 // Value when x equals d
 double Logarithm::evaluate(double d) const{
-    double defnotsum = 0;
-    defnotsum = c1;
+    double defnotsum = c1;
     double logforbase = std::log(E->evaluate(d)) / std::log(b);
     defnotsum += c2 * logforbase;
     return defnotsum;

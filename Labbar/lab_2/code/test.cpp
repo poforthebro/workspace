@@ -71,7 +71,8 @@ int main() {
         assert(p1.to_string() == std::string{"2.20 + 4.40 * X^1 - 8.00 * X^2 + 5.00 * X^3"});
 
         const Polynomial p2{v1};
-        // p2[3] = -4.4; // should not compile
+        // p2[3] = -4.4;
+        // // should not compile
 
         assert(Expression::get_count_expressions() == 2);
         assert(p2[2] == -2.0);

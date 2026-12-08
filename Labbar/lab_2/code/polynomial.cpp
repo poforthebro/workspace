@@ -35,7 +35,7 @@ Polynomial& Polynomial::operator=(const Polynomial& rhs){
    return *this;
 }
 
-
+// so complex?
 // Addition equals operator
 Polynomial& Polynomial::operator+=(const Polynomial& rhs){
     unsigned long size_right = std::size(rhs.coefficients);
