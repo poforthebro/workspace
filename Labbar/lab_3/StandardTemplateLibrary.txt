@@ -1,0 +1,85 @@
+Summary of STL (Standard Template Library) in Lectures 11-13
+
+The following components and functionalities from the Standard Template Library (STL) are featured in lectures 11 through 13:
+
+Lecture 11
+
+
+
+
+
+Containers:
+
+
+
+
+
+std::array: Fixed-size container.
+
+
+
+std::vector: Dynamic-size sequence container.
+
+
+
+std::list: Doubly linked list.
+
+
+
+std::set: Sorted collection of unique elements.
+
+
+
+std::map: Key-value pair mapping.
+
+
+
+Algorithms: Functions such as copy, sort, find, and count (found in <algorithm> and <numeric>).
+
+
+
+Additional Modules:
+
+
+
+
+
+std::random: Tools for generating random numbers.
+
+
+
+std::chrono: Library for time-related functions.
+
+
+
+std::complex: Support for complex number calculations.
+
+Lecture 12
+
+
+
+
+
+Containers: std::set (unique ordered set) and std::map (key-value map).
+
+
+
+Algorithms: General application of STL algorithms.
+
+
+
+Iterators: Objects used to point to and move through elements in containers.
+
+Lecture 13
+
+
+
+
+
+Algorithms: Focused study on <algorithm> and <numeric> headers.
+
+
+
+Future/Outlook: Introduction to std::ranges (modern range-based views).
+
+
