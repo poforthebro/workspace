@@ -4,6 +4,8 @@
  **************************/
 
 #include <iostream>
+#include <string>
+#include<map>
 
 /*
 AE EM 103
@@ -23,4 +25,19 @@ JP FF 203
 
 int main() {
     // ADD CODE
+    std::map<std::string, int> Friends;
+
+
+    // <Payer name> <Receiver name> <price>
+    // Positive value = lending money, negative value = owes money
+    std::string lender;
+    std::string taker;
+    int total;
+    
+    while(std::cin >> lender >> taker >> total) {
+        Friends[lender] += total;
+        Friends[taker] -= total;
+    }
+
+
 }
