@@ -6,6 +6,13 @@
 #include <iostream>
 #include <string>
 #include<map>
+#include<algorithm>
+#include<vector>
+#include<utility>
+
+
+// Function declarations
+void outputData(std::ostream& os, std::map<std::string, int>& Friends);
 
 /*
 AE EM 103
@@ -34,10 +41,37 @@ int main() {
     std::string taker;
     int total;
     
+    std::cout << "Enter list of friend-to-friend loans:\n";
+
     while(std::cin >> lender >> taker >> total) {
         Friends[lender] += total;
         Friends[taker] -= total;
+        // Use ctrl + z to stop inputting data (ctrl + d) on mac/linux
     }
+
+    outputData(std::cout, Friends);
+
+
+}
+
+
+void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
+    os << "\n\nName \t \t Balance \n";
+    std::vector<std::pair<std::string, int>> loan;
+
+    auto createVector = [](auto& Friend) {  
+        std::pair<std::string, int> newPair = {Friend.first, Friend.second};
+        return newPair;  
+    }; // Return the value that transform should add to loan
+
+    auto print = [](auto& loanValue) {  std::cout << loanValue.first << "\t \t       " << loanValue.second << "\n";       };
+
+    auto compFunc = [](auto oneLoan, auto secondLoan) { return oneLoan.second < secondLoan.second; };
+
+    std::transform(Friends.begin(), Friends.end(),  loan.begin(), createVector);
+    std::sort(loan.begin(), loan.end(), compFunc);
+    std::for_each(loan.begin(), loan.end(), print);
+
 
 
 }

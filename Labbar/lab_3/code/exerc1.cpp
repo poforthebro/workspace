@@ -21,8 +21,16 @@ void writeSomeData(std::set<std::string> in, std::ofstream& outstream);
 int main() {
     // Feel free to modify
     // std::cout << "Enter input text file (complete path): ";
+    bool isMac = true;
+
     std::string file_name = "C:/Users/leoki201/Documents/ThisFolder/here/Labbar/lab_3/code/uppgift1.txt"; // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
     std::string output_file = "C:/Users/leoki201/Documents/ThisFolder/here/Labbar/lab_3/code/uppgift1_output.txt"; // CHange to ../uppgift1_output.txt on reasonable machines(MacOS/Linux?)
+    
+    if(isMac) {
+        file_name = "../uppgift1.txt"; // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
+        output_file = "../uppgift1_output.txt"; // CHange to ../uppgift1_output.txt on reasonable machines(MacOS/Linux?)
+
+    } 
     // std::cin >> file_name;
 
 
