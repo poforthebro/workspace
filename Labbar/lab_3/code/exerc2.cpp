@@ -57,7 +57,7 @@ int main() {
 
 void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
     os << "\n\nName \t \t Balance \n";
-    std::vector<std::pair<std::string, int>> loan;
+    std::vector<std::pair<std::string, int>> loan(Friends.size());
 
     auto createVector = [](auto& Friend) {  
         std::pair<std::string, int> newPair = {Friend.first, Friend.second};
@@ -66,12 +66,10 @@ void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
 
     auto print = [](auto& loanValue) {  std::cout << loanValue.first << "\t \t       " << loanValue.second << "\n";       };
 
-    auto compFunc = [](auto oneLoan, auto secondLoan) { return oneLoan.second < secondLoan.second; };
+    auto compFunc = [](auto oneLoan, auto secondLoan) { return oneLoan.second > secondLoan.second; };
 
     std::transform(Friends.begin(), Friends.end(),  loan.begin(), createVector);
     std::sort(loan.begin(), loan.end(), compFunc);
     std::for_each(loan.begin(), loan.end(), print);
-
-
 
 }
