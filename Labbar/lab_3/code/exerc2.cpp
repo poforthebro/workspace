@@ -14,7 +14,9 @@
 
 // Function declarations
 void outputData(std::ostream& os, std::map<std::string, int>& Friends);
-void displayMean(std::ostream& os, auto& Friends);
+void displayMeanLoan(std::ostream& os, auto& Friends);
+void displayMeanDebt(std::ostream& os, auto& Friends);
+
 /*
 AE EM 103
 AN PS 190
@@ -51,8 +53,8 @@ int main() {
     }
 
     outputData(std::cout, Friends);
-    displayMean(std::cout, Friends);
-
+    displayMeanLoan(std::cout, Friends);
+    displayMeanDebt(std::cout, Friends);
 }
 
 
@@ -77,12 +79,26 @@ void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
 }
 
 
-void displayMean(std::ostream& os, auto& Friends) {
+void displayMeanLoan(std::ostream& os, auto& Friends) {
     auto compare = [](auto total, auto Friend){  return total += Friend.second < 0 ? 0 : Friend.second;   };
-    int sum = std::accumulate(Friends.begin(), Friends.end(), 0, compare);
+    double sum = std::accumulate(Friends.begin(), Friends.end(), 0, compare);
+    
+    auto largerThan = [](auto& Friend){ return Friend.second > 0; };
+    double num = std::count_if(Friends.begin(), Friends.end(), largerThan);
 
-    double meanLoan = sum / 4.0;
+    double meanLoan = sum / num;
 
-    os << std::format("Mean loan amount: {:.2f} \n", meanLoan);
+    os << std::format("\nMean loan amount: {:.2f} \n", meanLoan);
+}
 
+void displayMeanDebt(std::ostream& os, auto& Friends) {
+    auto compare = [](auto total, auto Friend){  return total += Friend.second > 0 ? 0 : Friend.second;   };
+    double sum = std::accumulate(Friends.begin(), Friends.end(), 0, compare);
+    
+    auto largerThan = [](auto& Friend){ return Friend.second < 0; };
+    double num = std::count_if(Friends.begin(), Friends.end(), largerThan);
+
+    double meanLoanDebt = std::abs(sum / num);
+
+    os << std::format("Mean debt amount: {:.2f} \n", meanLoanDebt);
 }
