@@ -7,13 +7,14 @@
 #include <string>
 #include<map>
 #include<algorithm>
+#include<numeric>
 #include<vector>
 #include<utility>
 
 
 // Function declarations
 void outputData(std::ostream& os, std::map<std::string, int>& Friends);
-
+void displayMean(std::ostream& os, auto& Friends);
 /*
 AE EM 103
 AN PS 190
@@ -50,11 +51,12 @@ int main() {
     }
 
     outputData(std::cout, Friends);
-
+    displayMean(std::cout, Friends);
 
 }
 
 
+// Uses both cout and ostream, not good
 void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
     os << "\n\nName \t \t Balance \n";
     std::vector<std::pair<std::string, int>> loan(Friends.size());
@@ -64,12 +66,23 @@ void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
         return newPair;  
     }; // Return the value that transform should add to loan
 
-    auto print = [](auto& loanValue) {  std::cout << loanValue.first << "\t \t       " << loanValue.second << "\n";       };
+    auto print = [](auto& loanValue) {  std::cout << loanValue.first << "\t \t       " << loanValue.second << "\n";       }; 
 
     auto compFunc = [](auto oneLoan, auto secondLoan) { return oneLoan.second > secondLoan.second; };
 
     std::transform(Friends.begin(), Friends.end(),  loan.begin(), createVector);
     std::sort(loan.begin(), loan.end(), compFunc);
     std::for_each(loan.begin(), loan.end(), print);
+
+}
+
+
+void displayMean(std::ostream& os, auto& Friends) {
+    auto compare = [](auto total, auto Friend){  return total += Friend.second < 0 ? 0 : Friend.second;   };
+    int sum = std::accumulate(Friends.begin(), Friends.end(), 0, compare);
+
+    double meanLoan = sum / 4.0;
+
+    os << std::format("Mean loan amount: {:.2f} \n", meanLoan);
 
 }
