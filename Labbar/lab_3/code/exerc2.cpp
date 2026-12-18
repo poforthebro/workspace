@@ -13,9 +13,9 @@
 
 
 // Function declarations
-void outputData(std::ostream& os, std::map<std::string, int>& Friends);
-void displayMeanLoan(std::ostream& os, std::map<std::string, int>& FriendMap);
-void displayMeanDebt(std::ostream& os, std::map<std::string, int>& Friends);
+void outputData(std::ostream& os, const std::map<std::string, int>& Friends);
+void displayMeanLoan(std::ostream& os, const std::map<std::string, int>& FriendMap);
+void displayMeanDebt(std::ostream& os, const std::map<std::string, int>& Friends);
 
 /*
 AE EM 103
@@ -59,7 +59,7 @@ int main() {
 
 
 // Ouput total amount owed/ lended
-void outputData(std::ostream& os, std::map<std::string, int>& FriendMap) {
+void outputData(std::ostream& os, const std::map<std::string, int>& FriendMap) {
     os << "\n\nName \t \t Balance \n";
     std::vector<std::pair<std::string, int>> loan(FriendMap.size());
 
@@ -79,7 +79,7 @@ void outputData(std::ostream& os, std::map<std::string, int>& FriendMap) {
 }
 
 // Display mean lended amount
-void displayMeanLoan(std::ostream& os, std::map<std::string, int>& FriendMap) {
+void displayMeanLoan(std::ostream& os, const std::map<std::string, int>& FriendMap) {
     auto compare = [](int total, auto Friend){  return total += Friend.second < 0 ? 0 : Friend.second;   }; // Friend is std::pair<std::string, int>
     double sum = std::accumulate(FriendMap.begin(), FriendMap.end(), 0, compare);
     
@@ -91,7 +91,7 @@ void displayMeanLoan(std::ostream& os, std::map<std::string, int>& FriendMap) {
     os << std::format("\nMean loan amount: {:.2f} \n", meanLoan);
 }
 
-void displayMeanDebt(std::ostream& os, std::map<std::string, int>& FriendMap) {
+void displayMeanDebt(std::ostream& os, const std::map<std::string, int>& FriendMap) {
     auto compare = [](int total, auto Friend){  return total += Friend.second > 0 ? 0 : Friend.second;   };
     double sum = std::accumulate(FriendMap.begin(), FriendMap.end(), 0, compare);
     

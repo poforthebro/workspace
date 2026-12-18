@@ -15,7 +15,7 @@ using mapIt = std::map<std::string, std::set<std::string>>::iterator;
 
 // Function declarations:
 std::string makeAnagram(std::string input);
-void writeSomeData(std::set<std::string> in, std::ofstream& outstream);
+void writeSomeData(const std::set<std::string> in, std::ofstream& outstream);
 
 int main() {
     // Feel free to modify
@@ -87,14 +87,14 @@ int main() {
 }
 
 
-
+// Pass by value since we want a copy
 std::string makeAnagram(std::string input) {
     std::sort(input.begin(), input.end());
     return input;
 }
 
 
-void writeSomeData(std::set<std::string> in, std::ofstream& outstream) {
+void writeSomeData(const std::set<std::string> in, std::ofstream& outstream) {
     for (std::string element : in) {
         if (!outstream) {
             std::cout << "Could not open output file!!\n";
