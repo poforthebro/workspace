@@ -35,17 +35,6 @@ int main() {
     }
 
 
-    
-    //EXPLICIT LOOPS ARE NOT ALLOWED
-    /*
-    while(file1) {
-        std::string newString;
-        file1 >> newString;
-        words.push_back(newString);
-    }
-    */
-
-
     // Uses stream iterator constructor
     // Step 1. read all words 
     std::vector<std::string> words{
@@ -55,16 +44,7 @@ int main() {
         std::istream_iterator<std::string>{}        // EOF check and end of stream
     };
 
-    /*
-    for(auto word : words) {
-        auto iterator = std::find(Frequency.begin(), Frequency.end(), word);
-        if(iterator == Frequency.end()) {
-            Frequency.insert(word, 1);
-        } else {
-            *iterator->second += 1;
-        }
-
-    }*/
+    
     // Explicit loops are allowed on step 2, what is a frequency table? just a 
     // Step 2. Create a frequency table of the words
     std::map<std::string, int> frequency;
@@ -118,6 +98,3 @@ int main() {
               std::ostream_iterator<std::string>(std::cout, " ")); // since we are still not allowed to use loops, we use copy and another iterator to print out the words vector with spaces in between.
     std::cout << "\n";
 }
-
-
-    
