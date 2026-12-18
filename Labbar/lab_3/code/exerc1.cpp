@@ -58,7 +58,7 @@ int main() {
     int count = 0; // NUmber of words
 
 
-        std::string newString;
+    std::string newString;
     while(file1 >> newString) {
         /*
             - make Anagram
@@ -96,7 +96,7 @@ std::string makeAnagram(std::string input) {
 
 
 void writeSomeData(std::set<std::string> in, std::ofstream& outstream) {
-    for (auto element : in) {
+    for (std::string element : in) {
 
         outstream << element << " ";
     }

@@ -58,7 +58,7 @@ int main() {
 }
 
 
-// Uses both cout and ostream, not good
+
 void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
     os << "\n\nName \t \t Balance \n";
     std::vector<std::pair<std::string, int>> loan(Friends.size());
@@ -68,7 +68,7 @@ void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
         return newPair;  
     }; // Return the value that transform should add to loan
 
-    auto print = [](auto& loanValue) {  std::cout << loanValue.first << "\t \t       " << loanValue.second << "\n";       }; 
+    auto print = [&os](auto& loanValue) {  os << loanValue.first << "\t \t       " << loanValue.second << "\n";       }; 
 
     auto compFunc = [](auto oneLoan, auto secondLoan) { return oneLoan.second > secondLoan.second; };
 
