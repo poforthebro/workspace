@@ -16,14 +16,10 @@
 
 int main() {    
 
-    //Mac Setup
-    bool isMac = true;
     std::string file_name;
     
-    if(isMac) {
         file_name = "C:/Users/Poforthebro/source/repos/poforthebro/workspace/Labbar/lab_3/code/message.txt";     // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
         // file_name = "../message.txt";
-    } 
     
     // std::cin >> file_name;
 
