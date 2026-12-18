@@ -20,19 +20,13 @@ int main() {
     bool isMac = true;
     std::string file_name;
     // std::string file_name = "C:/Users/leoki201/Documents/ThisFolder/here/Labbar/lab_3/code/uppgift1.txt"; // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
-    // std::string output_file = "C:/Users/leoki201/Documents/ThisFolder/here/Labbar/lab_3/code/uppgift1_output.txt"; // CHange to ../uppgift1_output.txt on reasonable machines(MacOS/Linux?)
     
     if(isMac) {
         file_name = "C:/Users/Poforthebro/source/repos/poforthebro/workspace/Labbar/lab_3/code/message.txt";
-        // output_file = "../uppgift1_output.txt"; 
     } 
     // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
-    // CHange to ../uppgift1_output.txt on reasonable machines(MacOS/Linux?)
     
     // std::cin >> file_name;
-
-    // we are supposed to print to console, not file
-    // std::ofstream outFile{output_file}; 
 
     // open file 
     std::ifstream file1{file_name};
