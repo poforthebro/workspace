@@ -14,8 +14,8 @@
 
 // Function declarations
 void outputData(std::ostream& os, std::map<std::string, int>& Friends);
-void displayMeanLoan(std::ostream& os, auto& Friends);
-void displayMeanDebt(std::ostream& os, auto& Friends);
+void displayMeanLoan(std::ostream& os, std::map<std::string, int>& FriendMap);
+void displayMeanDebt(std::ostream& os, std::map<std::string, int>& Friends);
 
 /*
 AE EM 103
@@ -59,9 +59,9 @@ int main() {
 
 
 
-void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
+void outputData(std::ostream& os, std::map<std::string, int>& FriendMap) {
     os << "\n\nName \t \t Balance \n";
-    std::vector<std::pair<std::string, int>> loan(Friends.size());
+    std::vector<std::pair<std::string, int>> loan(FriendMap.size());
 
     auto createVector = [](std::pair<std::string, int> Friend) {  
         std::pair<std::string, int> newPair = {Friend.first, Friend.second};
@@ -72,31 +72,31 @@ void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
 
     auto compFunc = [](std::pair<std::string, int> oneLoan, std::pair<std::string, int> secondLoan) { return oneLoan.second > secondLoan.second; };
 
-    std::transform(Friends.begin(), Friends.end(),  loan.begin(), createVector);
+    std::transform(FriendMap.begin(), FriendMap.end(),  loan.begin(), createVector);
     std::sort(loan.begin(), loan.end(), compFunc);
     std::for_each(loan.begin(), loan.end(), print);
 
 }
 
 
-void displayMeanLoan(std::ostream& os, auto& Friends) {
+void displayMeanLoan(std::ostream& os, std::map<std::string, int>& FriendMap) {
     auto compare = [](auto total, auto Friend){  return total += Friend.second < 0 ? 0 : Friend.second;   };
-    double sum = std::accumulate(Friends.begin(), Friends.end(), 0, compare);
+    double sum = std::accumulate(FriendMap.begin(), FriendMap.end(), 0, compare);
     
     auto largerThan = [](auto& Friend){ return Friend.second > 0; };
-    double num = std::count_if(Friends.begin(), Friends.end(), largerThan);
+    double num = std::count_if(FriendMap.begin(), FriendMap.end(), largerThan);
 
     double meanLoan = sum / num;
 
     os << std::format("\nMean loan amount: {:.2f} \n", meanLoan);
 }
 
-void displayMeanDebt(std::ostream& os, auto& Friends) {
+void displayMeanDebt(std::ostream& os, std::map<std::string, int>& FriendMap) {
     auto compare = [](auto total, auto Friend){  return total += Friend.second > 0 ? 0 : Friend.second;   };
-    double sum = std::accumulate(Friends.begin(), Friends.end(), 0, compare);
+    double sum = std::accumulate(FriendMap.begin(), FriendMap.end(), 0, compare);
     
     auto largerThan = [](auto& Friend){ return Friend.second < 0; };
-    double num = std::count_if(Friends.begin(), Friends.end(), largerThan);
+    double num = std::count_if(FriendMap.begin(), FriendMap.end(), largerThan);
 
     double meanLoanDebt = std::abs(sum / num);
 
