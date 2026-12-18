@@ -76,10 +76,10 @@ int main() {
     
     for (mapIt it = Anagram.begin(); it != Anagram.end(); it++) {
         if (!outFile) {
-            outFile << "Could not open output file!!\n";
+            std::cout << "Could not open output file!!\n";
             return 0;
         }
-        if (it->second.size() > 1) {
+        if (it->second.size() > 0) {
             writeSomeData(it->second, outFile);
          }
 
