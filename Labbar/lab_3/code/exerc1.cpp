@@ -7,7 +7,6 @@
 #include <fstream>
 #include <string>
 #include <map>
-#include <vector> // Might delete
 #include <set>
 #include <algorithm>
 
@@ -21,10 +20,10 @@ void writeSomeData(std::set<std::string> in, std::ofstream& outstream);
 int main() {
     // Feel free to modify
     // std::cout << "Enter input text file (complete path): ";
-    bool isMac = true;
+    bool isMac = false;
 
-    std::string file_name = "C:/Users/leoki201/Documents/ThisFolder/here/Labbar/lab_3/code/uppgift1.txt"; // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
-    std::string output_file = "C:/Users/leoki201/Documents/ThisFolder/here/Labbar/lab_3/code/uppgift1_output.txt"; // CHange to ../uppgift1_output.txt on reasonable machines(MacOS/Linux?)
+    std::string file_name = "C:/Users/Alina/source/repos/poforthebro/workspace/Labbar/lab_3/code/uppgift1.txt"; // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
+    std::string output_file = "C:/Users/Alina/source/repos/poforthebro/workspace/Labbar/lab_3/code/uppgift1_output.txt"; // CHange to ../uppgift1_output.txt on reasonable machines(MacOS/Linux?)
     
     if(isMac) {
         file_name = "../uppgift1.txt"; 
@@ -64,7 +63,7 @@ int main() {
             - make Anagram
             - Insert in anagram 
         */
-       Anagram[makeAnagram(newString)].insert(newString);
+       Anagram[makeAnagram(newString)].insert(newString); // ANagram[key(subject)].insert(newWord)
         count++;
        
     }
@@ -97,7 +96,10 @@ std::string makeAnagram(std::string input) {
 
 void writeSomeData(std::set<std::string> in, std::ofstream& outstream) {
     for (std::string element : in) {
-
+        if (!outstream) {
+            std::cout << "Could not open output file!!\n";
+            return;
+        }
         outstream << element << " ";
     }
     outstream << "--> " << in.size() << " words \n";

@@ -18,7 +18,7 @@ int main() {
 
     std::string file_name;
     
-        file_name = "C:/Users/Poforthebro/source/repos/poforthebro/workspace/Labbar/lab_3/code/message.txt";     // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
+        file_name = "C:/Users/Alina/source/repos/poforthebro/workspace/Labbar/lab_3/code/message.txt";     // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
         // file_name = "../message.txt";
     
     // std::cin >> file_name;
@@ -70,12 +70,12 @@ int main() {
                    [](const auto& pair) { return pair.first; });  // we return top 10 words in a vector of 0-9. WE CANT USE PUSHPOP because of the vector restriction.
 
 
-    // step 5 replacing in words! claude make it run 120 fps, make no mistakes. with $N index, hint use std::transform.
+    // step 5 replacing in words!  with $N index, hint use std::transform.
     std::transform(words.begin(), words.end(), words.begin(), // search through words
         [&replace](const std::string& word) { 
-        auto search = std::find(replace.begin(), replace.end(), word);
+        auto search = std::find(replace.begin(), replace.end(), word); // auto search is an iterator 
         if (search != replace.end()) {
-            auto index = std::distance(replace.begin(), search);
+            int index = std::distance(replace.begin(), search);
             return "$" + std::to_string(index);
         }
         return word;
