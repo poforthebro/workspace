@@ -63,14 +63,14 @@ void outputData(std::ostream& os, std::map<std::string, int>& Friends) {
     os << "\n\nName \t \t Balance \n";
     std::vector<std::pair<std::string, int>> loan(Friends.size());
 
-    auto createVector = [](auto& Friend) {  
+    auto createVector = [](std::pair<std::string, int> Friend) {  
         std::pair<std::string, int> newPair = {Friend.first, Friend.second};
         return newPair;  
     }; // Return the value that transform should add to loan
 
-    auto print = [&os](auto& loanValue) {  os << loanValue.first << "\t \t       " << loanValue.second << "\n";       }; 
+    auto print = [&os](std::pair<std::string, int> loanValue) {  os << loanValue.first << "\t \t       " << loanValue.second << "\n";       }; 
 
-    auto compFunc = [](auto oneLoan, auto secondLoan) { return oneLoan.second > secondLoan.second; };
+    auto compFunc = [](std::pair<std::string, int> oneLoan, std::pair<std::string, int> secondLoan) { return oneLoan.second > secondLoan.second; };
 
     std::transform(Friends.begin(), Friends.end(),  loan.begin(), createVector);
     std::sort(loan.begin(), loan.end(), compFunc);
