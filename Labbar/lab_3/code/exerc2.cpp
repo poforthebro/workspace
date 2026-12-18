@@ -80,7 +80,7 @@ void outputData(std::ostream& os, std::map<std::string, int>& FriendMap) {
 
 
 void displayMeanLoan(std::ostream& os, std::map<std::string, int>& FriendMap) {
-    auto compare = [](auto total, auto Friend){  return total += Friend.second < 0 ? 0 : Friend.second;   };
+    auto compare = [](int total, auto Friend){  return total += Friend.second < 0 ? 0 : Friend.second;   }; // Friend is std::pair<std::string, int>
     double sum = std::accumulate(FriendMap.begin(), FriendMap.end(), 0, compare);
     
     auto largerThan = [](auto& Friend){ return Friend.second > 0; };
@@ -92,7 +92,7 @@ void displayMeanLoan(std::ostream& os, std::map<std::string, int>& FriendMap) {
 }
 
 void displayMeanDebt(std::ostream& os, std::map<std::string, int>& FriendMap) {
-    auto compare = [](auto total, auto Friend){  return total += Friend.second > 0 ? 0 : Friend.second;   };
+    auto compare = [](int total, auto Friend){  return total += Friend.second > 0 ? 0 : Friend.second;   };
     double sum = std::accumulate(FriendMap.begin(), FriendMap.end(), 0, compare);
     
     auto largerThan = [](auto& Friend){ return Friend.second < 0; };
