@@ -79,7 +79,7 @@ int main() {
             std::cout << "Could not open output file!!\n";
             return 0;
         }
-        if (it->second.size() > 0) {
+        if (it->second.size() > 1) {
             writeSomeData(it->second, outFile);
          }
 
