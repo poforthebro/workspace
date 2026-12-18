@@ -19,12 +19,11 @@ int main() {
     //Mac Setup
     bool isMac = true;
     std::string file_name;
-    // std::string file_name = "C:/Users/leoki201/Documents/ThisFolder/here/Labbar/lab_3/code/uppgift1.txt"; // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
     
     if(isMac) {
-        file_name = "C:/Users/Poforthebro/source/repos/poforthebro/workspace/Labbar/lab_3/code/message.txt";
+        file_name = "C:/Users/Poforthebro/source/repos/poforthebro/workspace/Labbar/lab_3/code/message.txt";     // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
+        // file_name = "../message.txt";
     } 
-    // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
     
     // std::cin >> file_name;
 
@@ -47,6 +46,7 @@ int main() {
     */
 
 
+    // Uses stream iterator constructor
     // Step 1. read all words 
     std::vector<std::string> words{
         // So what do we do here? Successive reading! with iterator from istream, we can get all

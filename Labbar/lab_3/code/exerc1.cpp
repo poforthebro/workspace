@@ -27,8 +27,8 @@ int main() {
     std::string output_file = "C:/Users/leoki201/Documents/ThisFolder/here/Labbar/lab_3/code/uppgift1_output.txt"; // CHange to ../uppgift1_output.txt on reasonable machines(MacOS/Linux?)
     
     if(isMac) {
-        file_name = "../uppgift1.txt"; // CHange to ../uppgift1_kort.txt on reasonable machines(MacOS/Linux?)
-        output_file = "../uppgift1_output.txt"; // CHange to ../uppgift1_output.txt on reasonable machines(MacOS/Linux?)
+        file_name = "../uppgift1.txt"; 
+        output_file = "../uppgift1_output.txt";
 
     } 
     // std::cin >> file_name;
@@ -40,8 +40,6 @@ int main() {
         std::cout << "Could not open input file!!\n";
         return 0;
     }
-
-
 
     // ADD CODE
     /*
@@ -57,15 +55,14 @@ int main() {
     */
 
     std::map<std::string, std::set<std::string>> Anagram;
-    int count = -1; // NUmber of words
+    int count = 0; // NUmber of words
 
 
-    while(file1) {
         std::string newString;
-        file1 >> newString;
+    while(file1 >> newString) {
         /*
             - make Anagram
-            - Pushback anagram 
+            - Insert in anagram 
         */
        Anagram[makeAnagram(newString)].insert(newString);
         count++;
